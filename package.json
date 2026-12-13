@@ -1,0 +1,16 @@
+{
+  "name": "maxi-editor-site",
+  "private": true,
+  "type": "module",
+  "description": "The MaxiEditor website, served by Cloudflare Workers static assets.",
+  "scripts": {
+    "dev": "wrangler dev --port 8151",
+    "deploy": "wrangler deploy",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.0",
+    "wrangler": "^4.86.0"
+  }
+}

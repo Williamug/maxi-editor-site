@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static assets for the MaxiEditor website.
+  "name": "maxi-editor",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}

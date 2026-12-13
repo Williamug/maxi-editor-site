@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaxiEditor · The rich text editor that works with your stack</title>
+  <meta name="description" content="A free, accessible rich text editor built on ProseMirror. Drop it into a textarea, or bind it with Livewire's wire:model, React, Vue or Svelte, and get clean, safe HTML out.">
+  <meta name="theme-color" content="#f8f9fc">
+
+  <meta property="og:title" content="MaxiEditor · The rich text editor that works with your stack">
+  <meta property="og:description" content="Free, accessible and built on ProseMirror. Works with plain forms, Laravel Livewire, React, Vue and Svelte.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- The editor itself, from npm via jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maxi-editor@3/dist/maxi-editor.min.css">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    // Apply the saved or system theme before anything paints
+    (function () {
+      try {
+        var t = localStorage.getItem('maxi-site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="/" aria-label="MaxiEditor home">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span>MaxiEditor</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#livewire">Livewire</a>
+        <a href="#faq">FAQ</a>
+        <a data-docs="/" href="https://github.com/Williamug/maxi-editor/tree/main/docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="icon-btn" href="https://github.com/Williamug/maxi-editor" aria-label="MaxiEditor on GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.48v-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.34 9.34 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.48A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm nav__cta" data-docs="/getting-started" href="https://github.com/Williamug/maxi-editor/blob/main/docs/GETTING_STARTED.md">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="container hero__text">
+        <a class="pill" data-docs="/frameworks" href="https://github.com/Williamug/maxi-editor/blob/main/docs/FRAMEWORKS.md">
+          <span class="pill__tag">New</span> React, Vue &amp; Svelte components <span aria-hidden="true">→</span>
+        </a>
+        <h1>The rich text editor that <span class="grad">works with your stack</span></h1>
+        <p class="lead">
+          MaxiEditor is a free, accessible editor built on ProseMirror. Put it in a form, bind it with
+          Livewire's <code>wire:model</code>, React, Vue or Svelte, and get clean, safe HTML out.
+          No glue code.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" data-docs="/getting-started" href="https://github.com/Williamug/maxi-editor/blob/main/docs/GETTING_STARTED.md">Get started</a>
+          <button class="install" type="button" data-copy="npm install maxi-editor" aria-label="Copy the install command: npm install maxi-editor">
+            <span class="install__prompt" aria-hidden="true">$</span>
+            <code>npm install maxi-editor</code>
+            <span class="install__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </span>
+          </button>
+        </div>
+        <ul class="facts" aria-label="At a glance">
+          <li>MIT licensed</li>
+          <li>WCAG 2.1 AA tested</li>
+          <li>TypeScript types</li>
+          <li>Server-side rendering</li>
+        </ul>
+      </div>
+
+      <div class="container">
+        <div class="demo" id="demo">
+          <div class="demo__bar">
+            <div class="tabs" role="tablist" aria-label="Demo view">
+              <button class="tab" role="tab" id="tab-editor" aria-selected="true" aria-controls="panel-editor" type="button">Editor</button>
+              <button class="tab" role="tab" id="tab-html" aria-selected="false" aria-controls="panel-html" tabindex="-1" type="button">HTML output</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Accent colour">
+              <button type="button" class="swatch is-active" style="--c:#4f46e5" data-accent="#4f46e5" aria-label="Indigo" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="--c:#0d9488" data-accent="#0d9488" aria-label="Teal" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--c:#e11d48" data-accent="#e11d48" aria-label="Rose" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--c:#ea580c" data-accent="#ea580c" aria-label="Orange" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--c:#0284c7" data-accent="#0284c7" aria-label="Sky" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="demo__panel" id="panel-editor" role="tabpanel" aria-labelledby="tab-editor">
+            <textarea id="hero-editor" aria-label="Try MaxiEditor"><h2>Write, don't wrestle the editor</h2><p>Select any text to see the <strong>floating toolbar</strong>, or start a new line with <code>/</code> to insert headings, lists, tables and more.</p><ul data-type="taskList"><li data-checked="true"><p>Markdown shortcuts: type <code>##</code>, <code>-</code> or <code>**bold**</code> followed by a space</p></li><li data-checked="true"><p>Paste or drop an image, then drag its corner to resize it</p></li><li data-checked="false"><p>Switch this page to dark mode, or pick an accent colour above</p></li></ul><blockquote><p>What comes out is clean, predictable HTML. Have a look at the <em>HTML output</em> tab.</p></blockquote></textarea>
+          </div>
+          <div class="demo__panel" id="panel-html" role="tabpanel" aria-labelledby="tab-html" hidden>
+            <pre class="output" tabindex="0"><code id="html-output"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Integrations ─────────────────────────────────────── -->
+    <section class="section" id="integrations">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Integrations</p>
+          <h2>One editor. Every way you build.</h2>
+          <p>The same editor, the same options and the same HTML, whether you write plain HTML or a single-page app. One npm package, one Composer package, no wrappers to maintain.</p>
+        </div>
+
+        <div class="code-tabs">
+          <div class="tabs tabs--wide" role="tablist" aria-label="Integration">
+            <button class="tab" role="tab" id="t-html" aria-controls="p-html" aria-selected="true" type="button">HTML</button>
+            <button class="tab" role="tab" id="t-livewire" aria-controls="p-livewire" aria-selected="false" tabindex="-1" type="button">Laravel &amp; Livewire</button>
+            <button class="tab" role="tab" id="t-react" aria-controls="p-react" aria-selected="false" tabindex="-1" type="button">React</button>
+            <button class="tab" role="tab" id="t-vue" aria-controls="p-vue" aria-selected="false" tabindex="-1" type="button">Vue</button>
+            <button class="tab" role="tab" id="t-svelte" aria-controls="p-svelte" aria-selected="false" tabindex="-1" type="button">Svelte</button>
+            <button class="tab" role="tab" id="t-js" aria-controls="p-js" aria-selected="false" tabindex="-1" type="button">JavaScript</button>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="p-html" aria-labelledby="t-html">
+            <div class="code-panel__text">
+              <h3>No JavaScript at all</h3>
+              <p>Add the script and mark a textarea. The form submits the HTML, <code>required</code> works, and fields added later get an editor too.</p>
+              <a class="link" data-docs="/forms" href="https://github.com/Williamug/maxi-editor/blob/main/docs/FORMS.md">Forms guide →</a>
+            </div>
+<pre class="code"><code><span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/npm/maxi-editor@3/dist/maxi-editor.min.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/npm/maxi-editor@3/dist/maxi-editor.min.js"</span> <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="t">&lt;form</span> <span class="a">method</span>=<span class="s">"post"</span> <span class="a">action</span>=<span class="s">"/posts"</span><span class="t">&gt;</span>
+  <span class="t">&lt;label</span> <span class="a">for</span>=<span class="s">"body"</span><span class="t">&gt;</span>Body<span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;textarea</span> <span class="a">id</span>=<span class="s">"body"</span> <span class="a">name</span>=<span class="s">"body"</span> <span class="hl">data-maxi-editor</span> <span class="a">required</span><span class="t">&gt;&lt;/textarea&gt;</span>
+  <span class="t">&lt;button&gt;</span>Publish<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="p-livewire" aria-labelledby="t-livewire" hidden>
+            <div class="code-panel__text">
+              <h3>Made for <code>wire:model</code></h3>
+              <p>A Blade component, image uploads through Livewire, and assets served by your app. Laravel 12 and 13, Livewire 3 and 4.</p>
+              <a class="link" data-docs="/laravel" href="https://github.com/Williamug/maxi-editor/blob/main/docs/LARAVEL.md">Laravel guide →</a>
+            </div>
+<pre class="code"><code><span class="c"># composer require williamug/maxi-editor</span>
+
+<span class="c">{{-- In your layout's &lt;head&gt; --}}</span>
+<span class="hl">@maxiEditorAssets</span>
+
+<span class="c">{{-- In a Livewire view --}}</span>
+<span class="t">&lt;x-maxi-editor</span> <span class="hl">wire:model</span>=<span class="s">"body"</span> <span class="t">/&gt;</span>
+
+<span class="c">// In the component: pasted and dropped images upload through Livewire</span>
+<span class="k">use</span> WithMaxiEditorUploads;</code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="p-react" aria-labelledby="t-react" hidden>
+            <div class="code-panel__text">
+              <h3>React and Next.js</h3>
+              <p>A controlled component that keeps the cursor still while the value round-trips. Works in server components with server actions.</p>
+              <a class="link" data-docs="/frameworks#react" href="https://github.com/Williamug/maxi-editor/blob/main/docs/FRAMEWORKS.md#react">React guide →</a>
+            </div>
+<pre class="code"><code><span class="k">import</span> { useState } <span class="k">from</span> <span class="s">'react'</span>;
+<span class="k">import</span> { MaxiEditor } <span class="k">from</span> <span class="s">'maxi-editor/react'</span>;
+<span class="k">import</span> <span class="s">'maxi-editor/style.css'</span>;
+
+<span class="k">export function</span> <span class="f">PostForm</span>() {
+  <span class="k">const</span> [body, setBody] = <span class="f">useState</span>(<span class="s">'&lt;p&gt;Hello&lt;/p&gt;'</span>);
+  <span class="k">return</span> <span class="t">&lt;MaxiEditor</span> <span class="hl">value</span>={body} <span class="hl">onChange</span>={setBody} <span class="t">/&gt;</span>;
+}</code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="p-vue" aria-labelledby="t-vue" hidden>
+            <div class="code-panel__text">
+              <h3>Vue and Nuxt</h3>
+              <p><code>v-model</code>, every option as a prop, and events for focus, blur and changes. Renders on the server.</p>
+              <a class="link" data-docs="/frameworks#vue" href="https://github.com/Williamug/maxi-editor/blob/main/docs/FRAMEWORKS.md#vue">Vue guide →</a>
+            </div>
+<pre class="code"><code><span class="t">&lt;script</span> <span class="a">setup</span><span class="t">&gt;</span>
+<span class="k">import</span> { ref } <span class="k">from</span> <span class="s">'vue'</span>;
+<span class="k">import</span> { MaxiEditor } <span class="k">from</span> <span class="s">'maxi-editor/vue'</span>;
+<span class="k">import</span> <span class="s">'maxi-editor/style.css'</span>;
+
+<span class="k">const</span> body = <span class="f">ref</span>(<span class="s">'&lt;p&gt;Hello&lt;/p&gt;'</span>);
+<span class="t">&lt;/script&gt;</span>
+
+<span class="t">&lt;template&gt;</span>
+  <span class="t">&lt;MaxiEditor</span> <span class="hl">v-model</span>=<span class="s">"body"</span> <span class="t">/&gt;</span>
+<span class="t">&lt;/template&gt;</span></code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="p-svelte" aria-labelledby="t-svelte" hidden>
+            <div class="code-panel__text">
+              <h3>Svelte and SvelteKit</h3>
+              <p>A Svelte 5 component with <code>bind:value</code>, and a <code>use:maxiEditor</code> action for Svelte 3 and 4.</p>
+              <a class="link" data-docs="/frameworks#svelte" href="https://github.com/Williamug/maxi-editor/blob/main/docs/FRAMEWORKS.md#svelte">Svelte guide →</a>
+            </div>
+<pre class="code"><code><span class="t">&lt;script&gt;</span>
+  <span class="k">import</span> MaxiEditor <span class="k">from</span> <span class="s">'maxi-editor/svelte/MaxiEditor.svelte'</span>;
+  <span class="k">import</span> <span class="s">'maxi-editor/style.css'</span>;
+
+  <span class="k">let</span> body = <span class="f">$state</span>(<span class="s">'&lt;p&gt;Hello&lt;/p&gt;'</span>);
+<span class="t">&lt;/script&gt;</span>
+
+<span class="t">&lt;MaxiEditor</span> <span class="hl">bind:value</span>={body} <span class="t">/&gt;</span></code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="p-js" aria-labelledby="t-js" hidden>
+            <div class="code-panel__text">
+              <h3>Plain JavaScript</h3>
+              <p>Pick toolbar items and the plugins they need are loaded for you. Every option, method and event is documented.</p>
+              <a class="link" data-docs="/api" href="https://github.com/Williamug/maxi-editor/blob/main/docs/API.md">API reference →</a>
+            </div>
+<pre class="code"><code><span class="k">import</span> MaxiEditor, { InsertLinkPlugin, TablePlugin } <span class="k">from</span> <span class="s">'maxi-editor'</span>;
+<span class="k">import</span> <span class="s">'maxi-editor/style.css'</span>;
+
+<span class="k">const</span> editor = MaxiEditor.<span class="f">set</span>(<span class="s">'#editor'</span>, {
+  toolbar: [<span class="s">'headingSelector'</span>, <span class="s">'bold'</span>, <span class="s">'italic'</span>, <span class="s">'insertLink'</span>, <span class="s">'insertTable'</span>],
+  plugins: [InsertLinkPlugin, TablePlugin],
+  theme: <span class="s">'auto'</span>,
+  <span class="hl">onChange</span>: (editor) =&gt; <span class="f">save</span>(editor.<span class="f">getContent</span>())
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features ─────────────────────────────────────────── -->
+    <section class="section section--alt" id="features">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Features</p>
+          <h2>Everything writers expect, nothing in the way</h2>
+          <p>A calm interface that shows tools when they're useful, and a keyboard for everything.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h3>Floating toolbar</h3><p>Select text and the formatting you use most appears right beside it.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-12"/></svg></div><h3>Slash commands</h3><p>Type <code>/</code> on a new line for headings, lists, quotes, code, tables and images.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7v10M4 7l4 5 4-5v10M17 7v10m-3-3 3 3 3-3"/></svg></div><h3>Markdown shortcuts</h3><p><code>#</code>, <code>-</code>, <code>1.</code>, <code>&gt;</code>, <code>[ ]</code> and <code>**bold**</code> format as you type.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Tables</h3><p>Add rows and columns, merge cells, resize columns and add header rows.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg></div><h3>Images</h3><p>Paste or drop images, resize them, add alt text, or upload them to your server.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="6" height="6" rx="1.5"/><path d="m4.5 8 1.2 1.2L8 7M12 8h9M12 16h9"/><rect x="3" y="13" width="6" height="6" rx="1.5"/></svg></div><h3>Task lists</h3><p>Checklists you can tick off, which stay checklists when you display them.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Links in place</h3><p>Edit links without a dialog. URLs link themselves as you type or paste.</p></article>
+          <article class="card"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></div><h3>Themes and colours</h3><p>Light, dark or system theme, any accent colour, and CSS variables for the rest.</p></article>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <div class="row__text">
+              <h3>Insert anything with <kbd>/</kbd></h3>
+              <p>Start a new line, type a slash and keep typing to filter. Headings, lists, quotes, code blocks, dividers, images and tables are a few keystrokes away, and your own plugins can add entries.</p>
+            </div>
+            <figure class="shot"><img data-shot="slash-menu" src="/assets/shots/slash-menu-light.webp" width="1400" height="998" loading="lazy" alt="The slash command menu listing block types"></figure>
+          </div>
+          <div class="row row--flip">
+            <div class="row__text">
+              <h3>Formatting right where you are</h3>
+              <p>Select text and the floating toolbar appears beside it, with bold, italic, links and colours. Everything else is in the toolbar, which folds items into a menu when space runs out.</p>
+            </div>
+            <figure class="shot"><img data-shot="floating-toolbar" src="/assets/shots/floating-toolbar-light.webp" width="1400" height="1011" loading="lazy" alt="The floating toolbar above a text selection"></figure>
+          </div>
+          <div class="row">
+            <div class="row__text">
+              <h3>Real tables</h3>
+              <p>Pick a size from a grid, then add and remove rows and columns, merge and split cells, toggle a header row and drag column edges to resize.</p>
+            </div>
+            <figure class="shot"><img data-shot="table" src="/assets/shots/table-light.webp" width="1400" height="877" loading="lazy" alt="A table with its actions menu open"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Livewire ─────────────────────────────────────────── -->
+    <section class="section" id="livewire">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Why it exists</p>
+          <h2>Built because Livewire deserved a better editor</h2>
+          <p>Most editors need hidden inputs, <code>wire:ignore</code> tricks and event listeners before they work with Livewire, and still lose content on re-renders. MaxiEditor was made to just work:</p>
+          <ul class="checks">
+            <li><code>wire:model</code>, with <code>.live</code>, <code>.blur</code> and <code>.debounce</code></li>
+            <li>Server-side changes like <code>$this-&gt;reset('body')</code> reach the editor</li>
+            <li>Validation errors, <code>@if</code>, loops and <code>wire:navigate</code> keep it working</li>
+            <li>Pasted and dropped images upload through Livewire, validated and stored on your disk</li>
+            <li>Plain Blade forms keep <code>old()</code> input after a failed validation</li>
+          </ul>
+          <a class="btn btn--ghost" data-docs="/laravel" href="https://github.com/Williamug/maxi-editor/blob/main/docs/LARAVEL.md">Read the Laravel guide</a>
+        </div>
+<pre class="code code--tall"><code><span class="k">class</span> <span class="f">EditPost</span> <span class="k">extends</span> Component
+{
+    <span class="k">use</span> <span class="hl">WithMaxiEditorUploads</span>;
+
+    <span class="k">public</span> string <span class="a">$body</span> = <span class="s">''</span>;
+
+    <span class="k">public function</span> <span class="f">save</span>()
+    {
+        <span class="a">$this</span>-&gt;<span class="f">validate</span>([<span class="s">'body'</span> =&gt; <span class="s">'required'</span>]);
+        <span class="c">// ...</span>
+    }
+}
+
+<span class="c">{{-- edit-post.blade.php --}}</span>
+<span class="t">&lt;form</span> <span class="a">wire:submit</span>=<span class="s">"save"</span><span class="t">&gt;</span>
+    <span class="t">&lt;x-maxi-editor</span> <span class="hl">wire:model</span>=<span class="s">"body"</span> <span class="t">/&gt;</span>
+    <span class="k">@error</span>(<span class="s">'body'</span>) {{ $message }} <span class="k">@enderror</span>
+    <span class="t">&lt;button&gt;</span>Save<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ── For developers ───────────────────────────────────── -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">For developers</p>
+          <h2>Predictable on the inside, too</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card"><h3>Safe HTML</h3><p>Everything loaded or pasted is sanitized with DOMPurify, and the document schema only allows known elements and safe URLs.</p></article>
+          <article class="card"><h3>Accessible</h3><p>Checked with axe against WCAG 2.1 AA in both themes on every change. One tab stop for the toolbar, arrow keys inside, and screen-reader announcements.</p></article>
+          <article class="card"><h3>TypeScript</h3><p>Types for the editor, every option and event, and the React, Vue and Svelte components.</p></article>
+          <article class="card"><h3>Server rendering</h3><p>Safe to import on the server. Next.js, Nuxt and SvelteKit need no client-only wrappers.</p></article>
+          <article class="card"><h3>Plugins</h3><p>Add commands, toolbar items, shortcuts, slash commands and ProseMirror plugins with a small API.</p></article>
+          <article class="card"><h3>Behaves like an input</h3><p>A textarea-backed editor fires <code>input</code>, <code>change</code> and <code>blur</code>, follows <code>textarea.value</code>, and resets with its form.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ──────────────────────────────────────────────── -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <div class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Is it free?</summary><p>Yes. MaxiEditor is open source under the MIT License, for personal and commercial projects.</p></details>
+          <details><summary>Do I need a framework or a build step?</summary><p>No. Add the stylesheet and script from jsDelivr and put <code>data-maxi-editor</code> on a textarea. With a bundler, install it from npm; with Laravel, from Composer.</p></details>
+          <details><summary>How big is it?</summary><p>The CDN build, with every plugin, DOMPurify and the stylesheet, is about 120 KB gzipped, most of it ProseMirror. With a bundler you can leave out the plugins you don't use.</p></details>
+          <details><summary>Is the HTML safe to display?</summary><p>The editor sanitizes everything in the browser, but anyone can send any HTML to your server, so clean it there too. The docs list exactly what to allow and include a tested HTML Purifier configuration for Laravel.</p></details>
+          <details><summary>Can I add my own buttons?</summary><p>Yes. A plugin is an object with an <code>init(editor)</code> method that can register commands, toolbar items, keyboard shortcuts and slash-menu entries.</p></details>
+          <details><summary>I use version 2. Can I upgrade?</summary><p>Version 3 is rebuilt on ProseMirror with a new interface. Most v2 configurations keep working; the changelog lists the breaking changes.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ──────────────────────────────────────────────── -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <h2>Give your forms a better editor</h2>
+        <p>Five minutes from install to saved content.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" data-docs="/getting-started" href="https://github.com/Williamug/maxi-editor/blob/main/docs/GETTING_STARTED.md">Get started</a>
+          <a class="btn btn--ghost" href="https://github.com/Williamug/maxi-editor">Star on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand brand--small">
+        <img src="/assets/logo.svg" alt="" width="22" height="22">
+        <span>MaxiEditor</span>
+      </div>
+      <nav aria-label="Footer">
+        <a data-docs="/" href="https://github.com/Williamug/maxi-editor/tree/main/docs">Docs</a>
+        <a href="https://github.com/Williamug/maxi-editor">GitHub</a>
+        <a href="https://www.npmjs.com/package/maxi-editor">npm</a>
+        <a href="https://packagist.org/packages/williamug/maxi-editor">Packagist</a>
+        <a href="https://github.com/Williamug/maxi-editor/blob/main/CHANGELOG.md">Changelog</a>
+      </nav>
+      <p class="footer__note">Released under the MIT License.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/maxi-editor@3/dist/maxi-editor.min.js" defer></script>
+  <script src="/script.js" defer></script>
+</body>
+</html>

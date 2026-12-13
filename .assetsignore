@@ -1,0 +1,14 @@
+# Tooling files that aren't part of the published site
+wrangler.jsonc
+.assetsignore
+.git
+.gitignore
+.github
+node_modules
+/package.json
+/package-lock.json
+/README.md
+tests
+scripts
+playwright.config.js
+.wrangler
