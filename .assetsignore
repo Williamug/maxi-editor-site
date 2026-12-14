@@ -12,3 +12,5 @@ tests
 scripts
 playwright.config.js
 .wrangler
+test-results
+playwright-report
