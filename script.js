@@ -2,9 +2,27 @@
 (function () {
   'use strict';
 
-  // Where the docs site lives. Set after the first deploy (or when a custom
-  // domain is added); until then, docs links go to the guides on GitHub.
+  // The docs site's address, worked out from this site's own address, so
+  // links work on any deploy without editing anything:
+  //   maxi-editor.<account>.workers.dev  ->  maxi-editor-docs.<account>.workers.dev
+  //   127.0.0.1 or localhost (npm run dev)  ->  http://127.0.0.1:8150 (the docs' npm run dev)
+  //   example.com or www.example.com  ->  https://docs.example.com
+  // Set DOCS_URL to override it. Without JavaScript, docs links go to GitHub.
   const DOCS_URL = '';
+
+  function docsUrlFor(location) {
+    const host = location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') return 'http://127.0.0.1:8150';
+    if (host.endsWith('.workers.dev')) {
+      // <worker>.<account>.workers.dev, or a preview: <version>-<worker>.<account>.workers.dev
+      const labels = host.split('.');
+      labels[0] = 'maxi-editor-docs';
+      return 'https://' + labels.join('.');
+    }
+    return 'https://docs.' + host.replace(/^www\./, '');
+  }
+  // For the tests
+  window.maxiSite = { docsUrlFor };
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -12,9 +30,8 @@
   const isDark = () => root.getAttribute('data-theme') === 'dark';
 
   // ── Docs links ─────────────────────────────────────────
-  if (DOCS_URL) {
-    $$('[data-docs]').forEach(a => { a.href = DOCS_URL.replace(/\/$/, '') + a.dataset.docs; });
-  }
+  const docsUrl = (DOCS_URL || docsUrlFor(location)).replace(/\/$/, '');
+  $$('[data-docs]').forEach(a => { a.href = docsUrl + a.dataset.docs; });
 
   // ── Theme ──────────────────────────────────────────────
   let editor = null;

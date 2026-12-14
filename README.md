@@ -35,12 +35,23 @@ npm run deploy
 
 The site is then at `https://maxi-editor.<your-subdomain>.workers.dev`.
 
+### Links to the docs
+
+Docs links work out the docs site's address from the website's own, so nothing needs editing after a deploy:
+
+| The website is on | Docs links go to |
+| --- | --- |
+| `maxi-editor.<account>.workers.dev` (or a preview URL) | `maxi-editor-docs.<account>.workers.dev` |
+| `127.0.0.1` or `localhost` (`npm run dev`) | `http://127.0.0.1:8150` (the docs' `npm run dev`) |
+| a custom domain, such as `maxieditor.dev` | `docs.maxieditor.dev` |
+
+This relies on the Workers being named `maxi-editor` and `maxi-editor-docs` (their `wrangler.jsonc`), in the same Cloudflare account. If the docs live somewhere else, set `DOCS_URL` at the top of `script.js`. Without JavaScript, docs links go to the guides on GitHub.
+
 ### After the first deploy
 
-1. In `script.js`, set `DOCS_URL` to the docs site's address. Until then, docs links go to the guides on GitHub.
-2. In `index.html`, make `og:image` absolute (for example `https://maxi-editor.<your-subdomain>.workers.dev/assets/og.png`): social networks don't accept relative image URLs.
+In `index.html`, make `og:image` absolute (for example `https://maxi-editor.<account>.workers.dev/assets/og.png`): social networks don't accept relative image URLs.
 
-With a custom domain, add it under the Worker's **Settings → Domains & Routes** and use it in both places.
+With a custom domain, add it under the Worker's **Settings → Domains & Routes**, and the docs as `docs.` on the same domain.
 
 ## Updating the screenshots
 

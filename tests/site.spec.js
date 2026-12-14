@@ -109,3 +109,31 @@ test('fits a phone screen', async ({ page }) => {
   await expect(content(page)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
+
+test('docs links go to the docs site, worked out from this address', async ({ page }) => {
+  // Locally (npm run dev on 127.0.0.1:8151), the docs' own dev server
+  const hrefs = await page.locator('[data-docs]').evaluateAll(as => as.map(a => a.href));
+  expect(hrefs.length).toBeGreaterThan(5);
+  for (const href of hrefs) expect(href).toMatch(/^http:\/\/127\.0\.0\.1:8150\//);
+  await expect(page.locator('a[data-docs="/frameworks#vue"]').first()).toHaveAttribute('href', 'http://127.0.0.1:8150/frameworks#vue');
+
+  const cases = {
+    'maxi-editor.acme.workers.dev': 'https://maxi-editor-docs.acme.workers.dev',
+    'a1b2c3d4-maxi-editor.acme.workers.dev': 'https://maxi-editor-docs.acme.workers.dev', // preview URL
+    'maxieditor.dev': 'https://docs.maxieditor.dev',
+    'www.maxieditor.dev': 'https://docs.maxieditor.dev',
+    'localhost': 'http://127.0.0.1:8150'
+  };
+  for (const [hostname, docs] of Object.entries(cases)) {
+    expect(await page.evaluate(h => window.maxiSite.docsUrlFor({ hostname: h }), hostname), hostname).toBe(docs);
+  }
+});
+
+test('without JavaScript, docs links go to the guides on GitHub', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  const hrefs = await page.locator('[data-docs]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  for (const href of hrefs) expect(href).toMatch(/^https:\/\/github\.com\/Williamug\/maxi-editor/);
+  await context.close();
+});
